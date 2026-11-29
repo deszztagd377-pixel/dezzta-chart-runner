@@ -65,3 +65,19 @@ Stage 1 remains 30/40 provisional. Gate 10 remains 0/10 formally closed. Stage 2
 **Cost:** ZERO COST preserved.  
 **Automation:** no recurring 10-minute job or unattended background process is claimed.  
 **Next checkpoint:** read terminal result for Automated Tests run 46215182604; if successful, inspect the exact-head job/steps, then continue closing the owner-controlled WebSocket acceptance evidence before Gate 10.
+
+
+## Addendum — deterministic receipt-fencing concurrency test (29 November 2026)
+
+The first Batch 109 exact-head Automated Tests run, [46215182604](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46215182604), completed with 1,509 passed, 1 skipped and 6 warnings, but the suite did not pass because the pre-existing concurrency test assumed cursor 42 must win even when its thread may allocate the older fencing token. The failure was in the test's scheduling assumption, not the receipt store's monotonicity rule: the latest allocated owner fence is authoritative, regardless of cursor value.
+
+The test was corrected to allocate fence 1 for cursor 41 and fence 2 for cursor 42 deterministically before running the receipt writes concurrently. It now asserts that the stale fence cannot commit and the latest fence commits cursor 42. This preserves the production fencing invariant instead of relying on thread scheduling.
+
+- Test correction commit: `a2d3d3e4eb0873d6f49d1c5ddd4cd61f2627709d`.
+- Current application branch HEAD: `a2d3d3e4eb0873d6f49d1c5ddd4cd61f2627709d`.
+- New exact-head Automated Tests: [46215566669](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46215566669) — IN PROGRESS at last read-back.
+- New CodeQL: [46215566600](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46215566600) — IN PROGRESS at last read-back.
+- New OCI ARM64: [46215566660](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46215566660) — IN PROGRESS at last read-back.
+- New full Git-history secret audit: [46215566675](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46215566675) — SUCCESS.
+
+Do not mark the latest head accepted until all applicable exact-head workflows are terminal SUCCESS and the Automated Tests job/steps are read back. The prior 46215182604 result is superseded by the deterministic test correction and is not the acceptance result for the current head.
