@@ -161,3 +161,13 @@ Next: finish exact-head Automated Tests; inspect backend/API integration and tes
 - Previous SHA `ccb2838` had 4/4 terminal SUCCESS, but it predates the latest API tests/refinement. Current SHA must get its own 4/4 terminal SUCCESS before this batch is considered CI-validated.
 - PR #15 remains open/unmerged and mergeable, based on PR #13 head `ab91f08`; no main/base/PR13 history changed.
 - Stage 1 30/40 provisional; Gate 10 0/10 closed; Stage 2 unauthorized. ZERO COST, no Vercel deployment, no production deployment, no Cloudflare resource creation. User cancelled 10-minute interval automation; do not reactivate.
+
+
+## Batch 129 exact-head reconciliation — 29 November 2026
+
+Supersedes earlier Batch 129 SHA and CI status entries in this memory file.
+- App PR #15 head `aa6b06aa08ab3317d6193316c486b13aebc1467d`, OPEN/unmerged, mergeable; base PR #13 head `ab91f08d3a2c35bf6bafa909ad0a4aaa2c9ac388`.
+- Exact-head CI 4/4 SUCCESS: Automated Tests #46272771656; CodeQL #46272771639; OCI ARM64 #46272771714; Full Git History Secret Audit #46272771721.
+- Backend tests 1,522 passed, 1 skipped, 6 warnings. The TLS integration test is run separately in the workflow's dedicated ephemeral Redis TLS+ACL fixture step; general-suite skip is not evidence that the TLS integration was never executed.
+- Canonical series ticket binding is implemented and CI-validated. Public Cloudflare WSS, Firebase/entitlement E2E, owner-host Redis TLS/ACL, target-host SQLite restore, browser/Android lifecycle and production operational acceptance remain outstanding owner-environment evidence.
+- Stage 1 30/40 provisional; Gate 10 0/10 closed; Stage 2 not authorized. ZERO COST. ACK disabled. No indicator development. PR13/PR15 not merged. 10-minute automation cancelled; no background-work claims.
