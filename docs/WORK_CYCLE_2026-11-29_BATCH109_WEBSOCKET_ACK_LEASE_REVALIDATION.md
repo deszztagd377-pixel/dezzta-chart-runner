@@ -81,3 +81,18 @@ The test was corrected to allocate fence 1 for cursor 41 and fence 2 for cursor 
 - New full Git-history secret audit: [46215566675](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46215566675) — SUCCESS.
 
 Do not mark the latest head accepted until all applicable exact-head workflows are terminal SUCCESS and the Automated Tests job/steps are read back. The prior 46215182604 result is superseded by the deterministic test correction and is not the acceptance result for the current head.
+
+
+## Addendum — Batch 110 exact-head and Cloudflare account reconciliation (29 November 2026)
+
+Application source/test HEAD: `a2d3d3e4eb0873d6f49d1c5ddd4cd61f2627709d`.
+
+- Exact-head CI is now terminal **4/4 SUCCESS**: Automated Tests run 46215566669 (38/38 steps), CodeQL 46215566600, OCI ARM64 46215566660, and Full Git History Secret Audit 46215566675. All run records identify the same HEAD SHA.
+- The receipt-fencing concurrency test was made deterministic by allocating fencing tokens before concurrent writes; exact-head Automated Tests now passes.
+- Read-only Cloudflare inventory: one deployed script `dezzta-chart-runner-relay`; zero Durable Object namespaces; schedules empty; workers.dev enabled; preview URLs disabled. The relay is a runner preflight dispatcher, not the application market-data API. Secret values were not accessed.
+- Repository Cloudflare proof remains synthetic-only. It has a SQLite-backed SeriesCoordinatorDO and runtime tests for hibernation, alarms, replay, per-series isolation, consumer lease fencing and durable ACK receipts; it is not wired to real Firebase, provider ingestion, FastAPI production routes or the chart UI.
+- Cloudflare official free-tier ceilings verified against current docs: 100,000 DO requests/day, 13,000 GB-s/day, 5 million SQL row reads/day, 100,000 SQL row writes/day, 5 GB total SQLite storage. Over-quota operations are rejected. Inbound WebSocket Hibernation is necessary for idle-socket duration control; outbound WebSockets prevent hibernation/eviction.
+- PR #13 remains OPEN/unmerged. Current PR API says `mergeable=false` / `mergeable_state=dirty`, while compare says 219 ahead / 0 behind. Treat this as unresolved; do not merge, rebase or force-push.
+- Android APK workflow remains manual dispatch; no exact-head APK artifact exists for this SHA. Older debug APK is not the final release.
+- Stage 1 remains 30/40 provisional; Gate 10 0/10 formally unvalidated; Stage 2 unauthorized. No indicator feature work, deployment, paid service or Cloudflare resource creation occurred.
+- External WebSocket acceptance remains: real Firebase E2E; Cloudflare production Worker/DO namespace and public WSS; durable receipt export/restore; browser/Android WebView lifecycle; ACK load/latency/quota/retention measurements; and verified provider provenance.
