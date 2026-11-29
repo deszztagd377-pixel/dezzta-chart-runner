@@ -1,3 +1,20 @@
+# LIVE CHECKPOINT — 29 NOVEMBER 2026 / Batch 127 (supersedes Batch 126)
+
+- Application PR #13 source/test HEAD at Batch 127 review: `9acb8c7a5ff211336c945b5f6a17fbe293b95cc8`; PR OPEN/unmerged.
+- Exact-head GitHub Actions: 4/4 terminal SUCCESS: Automated Tests #46242956797 (43/43 steps), OCI ARM64 #46242956829, CodeQL #46242956804, Full Git History Secret Audit #46242956788.
+- Exact-head CI artifacts were downloaded and parsed: synthetic ACK 1,000/4, 741.087 ACK/s, p95 11.072 ms, 1,000/1,000 TLS lease renewals, 4/4 durable receipts/fences; outbox 1,000 persisted/replayed, persist p95 4.274 ms; metrics 899 series, integrity ok, but 16-thread simultaneous case 172 retries / flush p95 600.414 ms / writer-lock p95 580.872 ms; startup-staggered 16-thread case 36 retries / flush p95 280.931 ms.
+- Performance figures are synthetic CI-only, not production SLO/capacity claims. Telemetry SQLite writer contention is a measured tuning task; evaluate bounded writer queue/batching without data-loss or memory-bound regressions.
+- WebSocket ticket exact-Origin binding exists, but canonical OHLCV series identity is not yet bound at ticket issuance; explicit security acceptance item before public exposure. Keep `WEBSOCKET_CONSUMER_ACK_ENABLED=false`.
+- Cloudflare synthetic Worker/DO tests and Tunnel Compose validation pass CI. They do not establish owner-zone/Tunnel/public WSS; no production Cloudflare resource created.
+- PR #13 comparison against `phase-2/market-data-foundation`: diverged 290 ahead / 16 behind, mergeability false/dirty. No merge/rebase/force-push/retarget.
+- Detailed report: [Batch 127 exact-head CI and parallel performance review](https://github.com/deszztagd377-pixel/dezzta-chart/blob/work/batch95-websocket-ack-protocol/docs/WORK_CYCLE_2026-11-29_BATCH127_EXACT_HEAD_CI_AND_PARALLEL_PERFORMANCE_REVIEW.md).
+- Application Stage 1 acceptance matrix updated in PR branch: [Stage 1 acceptance matrix](https://github.com/deszztagd377-pixel/dezzta-chart/blob/work/batch95-websocket-ack-protocol/docs/STAGE_1_ACCEPTANCE_MATRIX.md).
+- Official Stage 1 remains 30/40 provisional; Gate 10 0/10; owner evidence criteria 8,20,25,30,31,34,35,36,38,39. Stage 2 not authorized.
+- Deadline 24 Dec 2026; 25 calendar days remain on 29 Nov. Six-stage completion and final APK remain high schedule risk, not guaranteed.
+- ZERO COST; no deployment/resource/billing mutation. Recurring 10-minute automation remains CANCELLED; no autonomous background work is claimed.
+
+---
+
 # LIVE CHECKPOINT — 29 NOVEMBER 2026 / Batch 126 (supersedes older snapshots below)
 
 - Current application PR #13 source HEAD verified from GitHub: `3671839a461800b752c200c514923cb55c2d8187`; PR remains OPEN/unmerged.
