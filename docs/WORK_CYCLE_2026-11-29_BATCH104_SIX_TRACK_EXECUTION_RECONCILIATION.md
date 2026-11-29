@@ -1,7 +1,7 @@
 # DEZZTA CHART — Batch 104 Six-Track Execution Reconciliation
 **Audit date:** 29 November 2026 (Asia/Jakarta)  
 **Delivery target:** 24 December 2026  
-**Remaining calendar time:** 25 days (29 Nov through 24 Dec inclusive; 24 full date-difference days after 29 Nov)  
+**Remaining calendar time:** 25 days by date difference (29 Nov to 24 Dec); 26 calendar dates when counting both endpoints  
 **Cost ceiling:** ZERO COST  
 **Stage authority:** Stage 1 only until 40/40 acceptance and explicit owner authorization.
 
