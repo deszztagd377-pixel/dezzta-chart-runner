@@ -8,7 +8,7 @@ Zero-cost automation and validation scaffold for DEZZTA CHART. It does not provi
 - Approved integration base: `phase-2/market-data-foundation`.
 - Active WebSocket PR: [#13](https://github.com/deszztagd377-pixel/dezzta-chart/pull/13), branch `work/batch95-websocket-ack-protocol`; OPEN and unmerged.
 - Latest independently verified source/test SHA: `8b9ed0ffc464aafd41c61f09d248d2faefab3452`.
-- Live compare of that exact source SHA with the current integration-base branch: 207 ahead / 16 behind. This is not merge authorization. Do not merge, rebase, force-push, or update application `main` without a reviewed conflict-resolution plan and exact-head CI.
+- Fresh compare of PR documentation head `32f737ae0ebc1fc1db87599db54d84bb5153a08c` against the live integration base: DIVERGED, 213 ahead / 16 behind; current base SHA `106082a92b1876125ccdf24065b751c000f1de8a`. Do not merge, rebase, force-push, or update application `main` without a reviewed conflict-resolution plan and exact-head CI.
 - Never write directly to application `main`.
 
 ## Current verified engineering checkpoint — 29 November 2026
@@ -20,7 +20,7 @@ Zero-cost automation and validation scaffold for DEZZTA CHART. It does not provi
 - Full Git-history Secret Audit [46213416600](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46213416600): SUCCESS.
 - Stage 1 remains 30/40 provisional; Gate 10 remains 0/10 formally closed. Remaining owner-evidence criteria: 8, 20, 25, 30, 31, 34, 35, 36, 38, 39. Stage 2 is blocked until Stage 1 is 40/40 and the owner explicitly approves.
 - Production WebSocket ACK remains disabled by default. Synthetic/source-level tests do not prove production Firebase identity, shared receipt durability, owner-host Redis recovery, public WSS, browser/Android WebView E2E, or load acceptance.
-- Latest detailed six-track review: [Batch 110 — WebSocket review and parallel execution plan](docs/WORK_CYCLE_2026-11-29_BATCH110_WEBSOCKET_REVIEW_AND_PARALLEL_PLAN.md).
+- Latest detailed review: [Batch 111 — WebSocket route audit and integration reconciliation](docs/WORK_CYCLE_2026-11-29_BATCH111_WEBSOCKET_ROUTE_AUDIT_AND_INTEGRATION_RECONCILIATION.md). Batch 111 supersedes the stale integration comparison in Batch 110.
 
 ## WebSocket acceptance boundary
 
