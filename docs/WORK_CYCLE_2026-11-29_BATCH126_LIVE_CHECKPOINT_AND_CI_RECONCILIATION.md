@@ -146,3 +146,15 @@ owner-controlled DNS/host and credentials → Cloudflare Tunnel/public HTTPS/WSS
 - [Secret Audit — 46242497773](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46242497773)
 - [CodeQL — 46242497742](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46242497742)
 - [Previous operational load dossier — Batch 125](WORK_CYCLE_2026-11-29_BATCH125_STAGE1_OPERATIONAL_LOAD_AND_ACCEPTANCE_DOSSIER.md)
+
+
+## 10. Fresh Cloudflare account inventory — read-only, 29 November 2026
+
+A new read-only API inventory was performed against the currently connected Cloudflare account after the report draft:
+
+- DNS zones: **0**.
+- Cloudflare Tunnels (`cfd_tunnel`, excluding deleted): **0**.
+- Worker scripts: **1**, `dezzta-chart-runner-relay` (last modified 26 November 2026).
+- No Worker, Tunnel, DNS, secret, route, billing or deployment mutation was performed.
+
+This confirms that the current connected account does not provide the zone/Tunnel prerequisites for a public application WSS hostname. The existing relay Worker is not the application market-data WebSocket service. Do not route or repurpose it; the owner has cancelled recurring automation and existing relay configuration must remain untouched/inert.
