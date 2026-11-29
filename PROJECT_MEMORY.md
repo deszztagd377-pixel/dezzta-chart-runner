@@ -171,3 +171,13 @@ Supersedes earlier Batch 129 SHA and CI status entries in this memory file.
 - Backend tests 1,522 passed, 1 skipped, 6 warnings. The TLS integration test is run separately in the workflow's dedicated ephemeral Redis TLS+ACL fixture step; general-suite skip is not evidence that the TLS integration was never executed.
 - Canonical series ticket binding is implemented and CI-validated. Public Cloudflare WSS, Firebase/entitlement E2E, owner-host Redis TLS/ACL, target-host SQLite restore, browser/Android lifecycle and production operational acceptance remain outstanding owner-environment evidence.
 - Stage 1 30/40 provisional; Gate 10 0/10 closed; Stage 2 not authorized. ZERO COST. ACK disabled. No indicator development. PR13/PR15 not merged. 10-minute automation cancelled; no background-work claims.
+
+
+## Cloudflare relay distinction — 29 November 2026
+
+- One deployed Worker exists: `dezzta-chart-runner-relay`, Workers.dev subdomain enabled, preview disabled, v4 at 100%, compatibility date 2026-11-26.
+- It is a runner trigger only: `GET /health` reports standby; `POST /trigger` dispatches runner `preflight.yml`. It is NOT the market-data WSS backend and does not proxy the chart's FastAPI WebSocket.
+- No DNS zones or named Tunnels; Worker schedule list empty. All five runner workflows checked; none has a GitHub Actions schedule trigger. Cancelled 10-minute interval remains absent from inspected configuration.
+- Preflight is workflow_dispatch only and explicitly performs no install/build/test/edit/push. Do not trigger as a substitute for Stage 1 acceptance.
+- Observability: invocation logs enabled, persistence off, traces off, query-string redaction off. Never expose secret values or send credentials in query strings.
+- No Cloudflare resources changed; ZERO COST; no WSS production acceptance claimed.
