@@ -469,3 +469,14 @@ Next actions in dependency order:
 2. If any validation item requires source changes, update only the isolated branch, then re-run all four workflows on the new exact HEAD.
 3. Add API-level tests proving production issuance denies unentitled/mismapped series and that cross-series initial auth/renewal is rejected.
 4. Only after exact-head CI and code review, reconcile Stage 1 evidence and continue remaining owner-side WebSocket acceptance. Gate 10 stays closed until WebSocket is 100% evidenced and owner explicitly authorizes gate validation.
+
+
+### Batch 129 validation refinement — 29 November 2026
+
+- Latest app source/test head: `4eb6b240f315e98b95e3c4b8a77295b3da892122`.
+- Ticket issuance now performs provider mapping, active canonical instrument, calendar identity, and account entitlement checks before creating/storing the ticket.
+- Added API tests for unentitled ticket issuance, cross-series initial authentication rejection, and cross-series renewal rejection.
+- Added explicit client-policy close handling for malformed initial/renewal identity payloads.
+- Exact-head CI on `4eb6b24`: Secret History Audit #46271430996 SUCCESS; OCI ARM64 #46271430989 SUCCESS; CodeQL #46271430992 SUCCESS; Automated Tests #46271431008 remains PENDING/QUEUED with no job assigned yet.
+- Prior SHA `ccb2838` had all four workflows terminal SUCCESS, but it predates the additional API tests and authorization-order refinement. Do not substitute its result for current exact-head validation.
+- PR #15 head is `4eb6b24`, base remains `ab91f08`, mergeable=true, open/unmerged. No merge/rebase/force-push/retarget.
