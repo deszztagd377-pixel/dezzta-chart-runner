@@ -38,11 +38,11 @@ Inspected `src/services/ohlcvWebSocketClient.ts` (702 lines) and its current sou
 
 ### B — FastAPI identity, ACK transaction, receipts and lease fencing
 
-Inspected `backend/app/main.py` (2,123 lines), `backend/app/ohlcv_consumer_receipts.py` (402 lines), and `backend/app/ohlcv_redis_ack_lease.py` (141 lines). The source has Firebase identity verification, a bounded per-socket ACK ledger, file-backed SQLite receipts with serialized monotonic commits, and Redis token-checked consumer leases/fencing. Startup rejects ACK enablement when the required shared Redis security client is absent.
+Inspected `backend/app/main.py` (2,123 lines), `backend/app/ohlcv_consumer_receipts.py` (402 lines), `backend/app/ohlcv_redis_ack_lease.py` (141 lines), and `backend/app/websocket_tickets.py`. The source has Firebase identity verification, a bounded per-socket ACK ledger, file-backed SQLite receipts with serialized monotonic commits, Redis token-checked consumer leases/fencing, and short-lived tickets bound to the exact allowed Origin. Ticket consumption and renewal compare the stored Origin; route tests cover cross-Origin rejection and renewal binding. Startup rejects ACK enablement when the required shared Redis security client is absent.
 
 **Safety default:** `WEBSOCKET_CONSUMER_ACK_ENABLED=false` in the committed Cloudflare Tunnel Compose environment. Keep production ACK disabled until the owner environment and real clients are accepted.
 
-**Status:** GREEN for source and deterministic CI; YELLOW for real Firebase, owner-host Redis, durable-volume and restart acceptance.
+**Status:** GREEN for source and deterministic CI, including exact-Origin ticket binding; YELLOW for real Firebase, owner-host Redis, durable-volume and restart acceptance plus production proxy/Origin configuration.
 
 ### C — Cloudflare edge, Tunnel and Durable Objects
 
@@ -119,7 +119,7 @@ There are 25 calendar days from 29 November to 24 December. All six stages plus 
 
 Recommended parallel repository tracks:
 1. Semantically classify the 16 base-side commits and prepare a conflict map; no merge operation.
-2. Review ACK ticket binding to Origin/canonical series and threat model before public exposure.
+2. Review production Origin allow-list, trusted proxy/host handling, canonical series binding and ticket threat model before public exposure; exact-Origin ticket lifecycle is now implemented and covered by repository tests.
 3. Profile SQLite writer contention, transaction duration, retry/backoff, WAL checkpoint and collector batching.
 4. Complete outbox retention/consumer lease edge-case tests and failure-injection coverage.
 5. Prepare browser/Android WebView E2E harness and owner-host acceptance scripts/runbook.
