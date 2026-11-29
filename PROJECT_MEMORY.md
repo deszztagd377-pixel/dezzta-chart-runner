@@ -133,3 +133,20 @@ Purpose: compact index/handoff for automated work. The comprehensive source of t
 - Open PRs #7–#13 remain unmerged. PR #8 precedes dependent PR #9; PR #7 is a separate eviction/replay regression. Do not merge without owner approval. Never schedule Batch 89.
 - Project Brain has been reconciled to the current application HEAD so the coding workflow's stale-HEAD guard no longer fails immediately. The coding workflow still requires explicit `confirm_batch91_acceptance=true`, verified Runner AI secrets, and a validated bounded task/patch contract.
 - Next safe task: Batch 93 legacy cursor initialization and Durable Object eviction/restart regression; then replay/compaction rollback fault injection; then production ACK identity integration. ZERO COST; app `main` untouched; no production deployment or relay change.
+
+
+## Batch 129 live handoff — 29 November 2026
+
+- Application branch: `work/batch129-canonical-series-ticket-binding`; stacked PR #15: https://github.com/deszztagd377-pixel/dezzta-chart/pull/15.
+- Base: PR #13 head `work/batch95-websocket-ack-protocol` at `ab91f08d3a2c35bf6bafa909ad0a4aaa2c9ac388`. PR #13 remains open/unmerged. No changes to app `main`, approved base, or PR #13.
+- Latest source/test head: `ccb2838eaafa2967a201a76aea51070fe03a899b`.
+- Batch 129 source work: canonical OHLCV identity validator; Redis and in-memory ticket binding; production ticket issuance entitlement/provider/calendar checks; frontend ticket request, initial auth, subscription, and renewal identity propagation; store isolation tests and frontend protocol test updates.
+- Exact-head workflows: Secret History Audit #46270804037 SUCCESS; CodeQL #46270804061 SUCCESS; OCI ARM64 #46270804034 SUCCESS; Automated Tests #46270804111 still IN PROGRESS at backend tests. No four-of-four green claim yet.
+- Earlier CI runs on older SHAs were superseded/cancelled by later pushes; do not count them as current exact-head results.
+- Stage 1 remains 30/40 provisional (75%); Gate 10 0/10 closed; Stage 2 not authorized. Canonical binding is not full production WebSocket acceptance.
+- Remaining owner-side acceptance: public Cloudflare WSS, real Firebase signed-ticket + entitlement E2E, owner-host Redis TLS/ACL, SQLite backup/restore, browser/WebView lifecycle, and load/retention/quota evidence.
+- `WEBSOCKET_CONSUMER_ACK_ENABLED=false`. ZERO COST; no Vercel deployment, production deployment, paid service, or Cloudflare resource creation.
+- User cancelled the 10-minute interval automation; do not reactivate or claim background work.
+- 24 December 2026 target: 25 calendar days from 29 November.
+
+Next: finish exact-head Automated Tests; inspect backend/API integration and test evidence; add API-level entitlement denial and cross-series auth/renewal tests; rerun all four workflows on the final source/test SHA; then continue remaining WebSocket production acceptance. Gate 10 remains closed until owner authorization.
