@@ -158,3 +158,15 @@ A new read-only API inventory was performed against the currently connected Clou
 - No Worker, Tunnel, DNS, secret, route, billing or deployment mutation was performed.
 
 This confirms that the current connected account does not provide the zone/Tunnel prerequisites for a public application WSS hostname. The existing relay Worker is not the application market-data WebSocket service. Do not route or repurpose it; the owner has cancelled recurring automation and existing relay configuration must remain untouched/inert.
+
+
+## 11. ZERO-COST guardrail — current official Cloudflare limits checked 29 November 2026
+
+Current official Cloudflare documentation was checked against the selected Free architecture:
+
+- Workers Free: 100,000 requests/day and 10 ms CPU time per invocation.
+- Durable Objects Free: 100,000 requests/day and 13,000 GB-s/day.
+- SQLite-backed Durable Objects Free: 5 million rows read/day, 100,000 rows written/day, and 5 GB total stored data.
+- Cloudflare documents that exceeding a Free allowance causes further operations of that type to fail until the daily reset; it does not justify enabling a paid plan.
+
+Engineering consequence: add quota headroom alarms/metrics and fail-closed or explicitly degraded behavior before activation. Do not promise unlimited zero-cost capacity. Confirm the actual workload against these ceilings before any production traffic. Official references: [Workers limits](https://developers.cloudflare.com/workers/platform/limits/) and [Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/).
