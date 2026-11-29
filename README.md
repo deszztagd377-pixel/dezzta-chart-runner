@@ -7,20 +7,26 @@ Zero-cost automation and validation scaffold for DEZZTA CHART. It does not provi
 - Application repository: `deszztagd377-pixel/dezzta-chart`.
 - Approved integration base: `phase-2/market-data-foundation`.
 - Active WebSocket PR: [#13](https://github.com/deszztagd377-pixel/dezzta-chart/pull/13), branch `work/batch95-websocket-ack-protocol`; OPEN and unmerged.
-- Latest independently verified source/test SHA: `8b9ed0ffc464aafd41c61f09d248d2faefab3452`.
-- Fresh compare of the current branch ref `work/batch95-websocket-ack-protocol` against the live integration base: DIVERGED, 219 ahead / 16 behind; current base SHA `106082a92b1876125ccdf24065b751c000f1de8a`. The compare response did not expose the current head SHA; do not invent one. Do not merge, rebase, force-push, or update application `main` without a reviewed conflict-resolution plan and exact-head CI.
+- Latest inspected PR HEAD: `a2d3d3e4eb0873d6f49d1c5ddd4cd61f2627709d`; integration base HEAD: `106082a92b1876125ccdf24065b751c000f1de8a`.
+- Fresh compare: DIVERGED, 219 ahead / 16 behind; mergeability is false. `backend/app/main.py` has substantive ACK/receipt/lease differences and requires semantic reconciliation. Do not merge, rebase, force-push, or update application `main` blindly.
 - Never write directly to application `main`.
 
 ## Current verified engineering checkpoint — 29 November 2026
 
-- Exact source/test SHA `8b9ed0ffc464aafd41c61f09d248d2faefab3452`: four required GitHub Actions workflows terminal SUCCESS.
-- Automated Tests [46213416557](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46213416557): 41/41 steps; frontend 35 test files passed; backend 1,509 passed, 1 skipped, 6 warnings. Dedicated Redis TLS fixture, backend/container smoke and image scan steps completed.
-- CodeQL [46213416576](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46213416576): SUCCESS.
-- OCI ARM64 [46213416571](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46213416571): SUCCESS.
-- Full Git-history Secret Audit [46213416600](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46213416600): SUCCESS.
+- Exact PR HEAD `a2d3d3e4eb0873d6f49d1c5ddd4cd61f2627709d`: four queried GitHub Actions workflows reached terminal SUCCESS.
+- Automated Tests [46215566669](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46215566669), CodeQL [46215566600](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46215566600), OCI ARM64 [46215566660](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46215566660), and Full Git-history Secret Audit [46215566675](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46215566675): SUCCESS.
+- CI includes synthetic Cloudflare Worker Node tests, local Miniflare/workerd WebSocket/DO tests, and Cloudflare Durable Object runtime tests. These do not prove a deployed production Worker or public WSS.
 - Stage 1 remains 30/40 provisional; Gate 10 remains 0/10 formally closed. Remaining owner-evidence criteria: 8, 20, 25, 30, 31, 34, 35, 36, 38, 39. Stage 2 is blocked until Stage 1 is 40/40 and the owner explicitly approves.
 - Production WebSocket ACK remains disabled by default. Synthetic/source-level tests do not prove production Firebase identity, shared receipt durability, owner-host Redis recovery, public WSS, browser/Android WebView E2E, or load acceptance.
-- Latest detailed review: [Batch 112 — WebSocket acceptance closure audit](docs/WORK_CYCLE_2026-11-29_BATCH112_WEBSOCKET_ACCEPTANCE_CLOSURE_AUDIT.md). Batch 112 supersedes earlier WebSocket acceptance and integration-count snapshots. [Batch 111 — WebSocket route audit](docs/WORK_CYCLE_2026-11-29_BATCH111_WEBSOCKET_ROUTE_AUDIT_AND_INTEGRATION_RECONCILIATION.md) remains as historical evidence.
+- Latest detailed review: [Batch 113 — Cloudflare WebSocket acceptance and parallel work](docs/WORK_CYCLE_2026-11-29_BATCH113_CLOUDFLARE_WEBSOCKET_ACCEPTANCE_AND_PARALLEL_WORK.md). [Batch 112 — WebSocket acceptance closure audit](docs/WORK_CYCLE_2026-11-29_BATCH112_WEBSOCKET_ACCEPTANCE_CLOSURE_AUDIT.md) and [Batch 111 — WebSocket route audit](docs/WORK_CYCLE_2026-11-29_BATCH111_WEBSOCKET_ROUTE_AUDIT_AND_INTEGRATION_RECONCILIATION.md) remain historical evidence.
+
+## Cloudflare architecture boundary
+
+- Cloudflare remains the selected edge platform; OCI is not an architectural replacement or prerequisite.
+- `cloudflare/proof/worker.mjs` is explicitly a synthetic-only Durable Objects proof, not a production market-data endpoint and not wired to production FastAPI/Firebase/UI.
+- `cloudflare/wrangler.jsonc` has `workers_dev=false`, `preview_urls=false`, a `SeriesCoordinatorDO` binding, and no production route/domain declaration.
+- Connected Cloudflare account inventory at Batch 113: 1 relay Worker, 0 zones, 0 Worker Domains, 0 Durable Object namespaces, 0 Tunnels. This applies only to the connected account.
+- Keep Cloudflare as edge WSS/proxy layer for the supported origin; do not deploy synthetic proof as production or create paid/speculative resources.
 
 ## WebSocket acceptance boundary
 
