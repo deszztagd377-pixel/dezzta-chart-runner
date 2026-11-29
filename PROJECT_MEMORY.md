@@ -150,3 +150,14 @@ Purpose: compact index/handoff for automated work. The comprehensive source of t
 - 24 December 2026 target: 25 calendar days from 29 November.
 
 Next: finish exact-head Automated Tests; inspect backend/API integration and test evidence; add API-level entitlement denial and cross-series auth/renewal tests; rerun all four workflows on the final source/test SHA; then continue remaining WebSocket production acceptance. Gate 10 remains closed until owner authorization.
+
+
+## Batch 129 latest validation refinement — 29 November 2026
+
+- Latest app head: `4eb6b240f315e98b95e3c4b8a77295b3da892122`; PR #15: https://github.com/deszztagd377-pixel/dezzta-chart/pull/15.
+- Production ticket issuance validates entitlement/provider mapping/active instrument/calendar before issuing the canonical-series-bound ticket.
+- API tests now cover unentitled issuance, cross-series initial auth, and cross-series renewal. Malformed identity receives a client-policy close.
+- Exact-head CI: Secret History Audit #46271430996 SUCCESS; OCI ARM64 #46271430989 SUCCESS; CodeQL #46271430992 SUCCESS; Automated Tests #46271431008 remains queued with no job assigned.
+- Previous SHA `ccb2838` had 4/4 terminal SUCCESS, but it predates the latest API tests/refinement. Current SHA must get its own 4/4 terminal SUCCESS before this batch is considered CI-validated.
+- PR #15 remains open/unmerged and mergeable, based on PR #13 head `ab91f08`; no main/base/PR13 history changed.
+- Stage 1 30/40 provisional; Gate 10 0/10 closed; Stage 2 unauthorized. ZERO COST, no Vercel deployment, no production deployment, no Cloudflare resource creation. User cancelled 10-minute interval automation; do not reactivate.
