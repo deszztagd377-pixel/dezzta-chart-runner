@@ -492,3 +492,14 @@ This entry supersedes the older Batch 129 head/CI snapshots in sections 21 and i
 - Canonical OHLCV identity binding is implemented and CI-validated. This is distinct from owner-side production WebSocket acceptance.
 - Remaining owner-side proof: public WSS via owner Cloudflare DNS/Tunnel, real Firebase signed-ticket/entitlement E2E, owner-host Redis TLS/ACL, SQLite backup/restore on target storage, browser/Android WebView lifecycle, and owner-environment load/retention/quota/alert/incident acceptance.
 - Stage 1 30/40 provisional; Gate 10 0/10 closed; Stage 2 unauthorized. ACK remains disabled. No indicator feature work. ZERO COST. User cancelled 10-minute automation; do not reactivate or imply background execution. Target 24 Dec 2026.
+
+
+## Cloudflare relay audit — 29 November 2026
+
+Read-only account inspection confirms one deployed Worker, `dezzta-chart-runner-relay`, on the account's Workers.dev subdomain (script subdomain enabled; preview disabled). Four versions exist; version 4 is deployed at 100%. Compatibility date is 2026-11-26. No DNS zones and no named Cloudflare Tunnels were present. Worker schedule inventory is empty.
+
+The deployed relay is NOT the Dezzta Chart market-data WebSocket service. Its GET `/health` response is a standby health endpoint; POST `/trigger` validates a configured secret and dispatches this repository's `.github/workflows/preflight.yml` using a GitHub token. The preflight workflow is `workflow_dispatch` only, checks out application branch `phase-2/market-data-foundation`, and explicitly performs no install, build, tests, edits, or pushes. It is not an application WSS proxy and must not be represented as Stage 1 WebSocket acceptance.
+
+The deployed script exports no scheduled handler and the Cloudflare schedule inventory is empty. All five workflows in this runner repository were inspected and none declares a GitHub Actions `schedule:` trigger. This confirms the cancelled 10-minute interval is not present in the inspected Cloudflare Worker or runner workflow configuration. Do not reactivate any interval. Never expose secret values; do not put credentials in URL query strings. Worker observability currently has invocation logs enabled, persistence disabled, traces disabled, and query-string redaction disabled.
+
+No Cloudflare resources were created or modified during this audit. Keep ZERO COST; no production deployment or owner WSS acceptance is claimed.
