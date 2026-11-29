@@ -1,3 +1,18 @@
+# LIVE CHECKPOINT — 29 NOVEMBER 2026 / Batch 126 (supersedes older snapshots below)
+
+- Current application PR #13 source HEAD verified from GitHub: `3671839a461800b752c200c514923cb55c2d8187`; PR remains OPEN/unmerged.
+- Exact-head CI on that SHA: 4/4 terminal SUCCESS — Automated Tests #46242497851 (43/43 steps), OCI ARM64 #46242497822, Full Git History Secret Audit #46242497773, CodeQL #46242497742.
+- Approved integration base remains `phase-2/market-data-foundation`, SHA `106082a92b1876125ccdf24065b751c000f1de8a`. Fresh compare: diverged, 289 ahead / 16 behind, mergeable=false; merge base `4979bd4a69dfd37b4571a125790150931c4154ee`. Do not merge/rebase/force-push/retarget without semantic reconciliation and owner approval.
+- Detailed current report: [Batch 126 live checkpoint and CI reconciliation](docs/WORK_CYCLE_2026-11-29_BATCH126_LIVE_CHECKPOINT_AND_CI_RECONCILIATION.md).
+- Official stage remains Stage 1 30/40 provisional (75%); Gate 10 0/10 formally closed; remaining owner evidence criteria 8,20,25,30,31,34,35,36,38,39. Stage 2 remains unauthorized pending 40/40 and explicit owner approval.
+- WebSocket source/test CI is green; production acceptance remains open for real Firebase/entitlement, owner-host Redis and SQLite persistence/restore, public Cloudflare WSS/Tunnel, real browser/Android WebView, production load/retention/quota/alerts/incident evidence. Keep `WEBSOCKET_CONSUMER_ACK_ENABLED=false`.
+- Cloudflare remains selected. Synthetic Worker is not production market data. Latest recorded connected account inventory has 0 DNS zones and 0 named Tunnels; no public WSS endpoint is claimed.
+- Historical Batch 125 benchmark figures apply to its earlier source/test SHA `ea670b29154ef430609b9680fe35e370b46fdebc`; do not relabel those metrics as measurements from SHA `3671839a` without re-reading current-head artifacts.
+- Deadline 24 Dec 2026; 25 calendar days remain on 29 Nov. Six-stage delivery plus final APK is high schedule risk, not guaranteed.
+- ZERO COST. No paid services/deployments/resources/billing changes. Recurring 10-minute automation remains CANCELLED; no background autonomous coding claims. App `main` remains off-limits.
+
+---
+
 # LIVE CHECKPOINT — 28 NOVEMBER 2026 (SUPERSEDES OLDER SNAPSHOTS)
 
 # CURRENT CROSS-REPOSITORY AUTHORITY — 28 NOVEMBER 2026 / Batch 103 (supersedes older checkpoints below)
