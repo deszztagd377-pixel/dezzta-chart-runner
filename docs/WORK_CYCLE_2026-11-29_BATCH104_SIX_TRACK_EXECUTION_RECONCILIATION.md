@@ -8,7 +8,7 @@
 ## Executive state
 This is an evidence reconciliation, not a claim that new runtime code was merged. The current verified implementation checkpoint remains Batch 103. Stage 1 is 30/40 provisional (75%); Gate 10 is 0/10 formally closed. The ten open owner-evidence criteria are 8, 20, 25, 30, 31, 34, 35, 36, 38 and 39. Stage 2–6 are not authorized/completed. No overall project percentage is asserted.
 
-Application PR #13 remains OPEN and unmerged. PR head: `9dc0c5bf0ed8b8206a275d920d5724212f062708`; last validated source/test SHA: `e7e9c9c93c7a9c61d580a326c2f5127535a7b21f`. GitHub reports 197 commits ahead / 16 behind and `mergeable=false`. Do not force-push, merge, or synchronize blindly. Application `main` remains untouched.
+Application PR #13 remains OPEN and unmerged. PR head: `9dc0c5bf0ed8b8206a275d920d5724212f062708`; last validated source/test SHA: `e7e9c9c93c7a9c61d580a326c2f5127535a7b21f`. The compare-commits API against the PR's reported base SHA returns 198 commits ahead / 0 behind (checked 29 November 2026). Separately, GitHub PR metadata still reports `mergeable=false`; do not merge until the reason is diagnosed. The earlier 197/16 statement is stale and is superseded by this direct comparison result. Do not force-push, merge, or synchronize blindly. Application `main` remains untouched.
 
 ## Six parallel work tracks (all remain within Stage 1)
 | Track | Scope | Evidence already present | Exit criteria | Status |
