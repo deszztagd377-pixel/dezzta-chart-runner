@@ -137,3 +137,19 @@ No background execution is claimed. CI was queried to terminal state during this
 7. Documentation/CI: preserve exact SHA references and keep all test claims bound to their actual tested commit.
 
 **Acceptance rule:** no gate closure without exact evidence; no Stage 2 implementation before Stage 1 40/40 and explicit owner approval.
+
+
+## Addendum — final documentation-head CI and repository read-back
+
+After the source/test HEAD `ab92aabc354e6341fbd907203dec4dac025241e9` passed its exact 4/4 workflow set, the acceptance matrix was updated on the feature branch. That documentation-only head `b5a80f5f17a73d5bc4db72b2a9b3b1092901136b` also completed **4/4 workflows terminal SUCCESS**:
+
+- Automated Tests [46212583772](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46212583772) — SUCCESS, **41/41 steps**; frontend 35 files / 343 tests passed; backend 1,509 passed, 1 skipped, 6 warnings; dedicated Redis TLS/ACL integration 1 passed; Redis AOF/TLS/ACL restart persistence passed; SQLite outbox and metrics collector benchmarks completed; backend image build, smoke test and scan completed.
+- CodeQL [46212583789](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46212583789) — SUCCESS, JavaScript/TypeScript and Python.
+- OCI ARM64 [46212583804](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46212583804) — SUCCESS.
+- Full Git History Secret Audit [46212583838](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46212583838) — SUCCESS.
+
+The later acceptance-matrix-only corrections use `[skip ci]` and do not change source/test files. The latest matrix blob SHA is `48a0a2e20eec6fdb3f0ee6c3b822d5412a03d8c1`; read-back confirmed the corrected current-PR wording, source/test SHA, and a single Markdown divider between the current checkpoint and historical checkpoints.
+
+**Latest PR metadata at read-back:** PR #13 current HEAD `2fda2ce5167f3d662a054c2dca07ce839f03c568`; base `4979bd4a69dfd37b4571a125790150931c4154ee`; compare API **206 ahead / 0 behind**; PR remains OPEN and `mergeable=false`. The raw PR endpoint reports `mergeable_state=dirty` and `rebaseable=false`. The reason for this dirty state has not been proven from the available evidence; do not merge or force-push. No CI run is expected for the latest `[skip ci]` documentation-only correction; the unchanged source/test SHA remains covered by the successful exact-head CI above.
+
+The latest acceptance matrix was read back successfully from the application feature branch. The Batch 106 runner report was read back successfully from runner `main`. Application `main` remains unchanged at `e3841681bc69b73619058deaf939df82ae5116a1`. No Vercel deployment, APK build, paid service, new Cloudflare resource, merge, or recurring automation was initiated in this cycle.
