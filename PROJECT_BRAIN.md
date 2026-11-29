@@ -431,3 +431,41 @@ Remaining prerequisites before any recurring AI coding activation:
 5. Only after all checks and explicit owner confirmation may the relay dispatch target change from Preflight to the bounded AI coding workflow. Keep the 10-minute cadence unchanged and ensure empty queues produce a no-op.
 
 Never claim the system is autonomously developing the APK until recurring runs produce verifiable task records, code diffs, exact-HEAD test evidence and reviewable Pull Requests.
+
+## 21. Batch 129 — canonical OHLCV ticket binding in progress — 29 November 2026
+
+Application repository: `deszztagd377-pixel/dezzta-chart`.
+- Isolated branch: `work/batch129-canonical-series-ticket-binding`.
+- Stacked PR #15: https://github.com/deszztagd377-pixel/dezzta-chart/pull/15
+- PR #15 base is PR #13 head branch `work/batch95-websocket-ack-protocol` at `ab91f08d3a2c35bf6bafa909ad0a4aaa2c9ac388`. PR #13 remains OPEN/unmerged. No change to `main`, approved base, PR #13, or its history.
+- Latest application source/test head at this checkpoint: `ccb2838eaafa2967a201a76aea51070fe03a899b`.
+
+Implemented and committed on the isolated branch:
+1. Strict canonical ticket identity normalization: provider, dataset, publisher/instrument IDs, series type, raw symbol, timeframe, bucket policy, calendar ID/version, and canonical instrument UUID.
+2. Redis and in-memory ticket records bind the normalized identity alongside account subject, purpose, and exact Origin; identity mismatch consumes/rejects the one-time ticket.
+3. Ticket issuance in production requires a canonical identity and checks provider mapping, active instrument, calendar identity, and account entitlement before issuing.
+4. Frontend ticket request includes the same canonical identity; WebSocket initial auth, subscription comparison, and renewal carry and verify it.
+5. Redis/in-memory isolation tests and browser ticket/auth/renewal test updates.
+6. Four GitHub Actions workflows include the isolated branch in push triggers so exact-head validation runs.
+
+Exact-head CI on `ccb2838eaafa2967a201a76aea51070fe03a899b` at time of checkpoint:
+- Full Git History Secret Audit #46270804037: terminal SUCCESS.
+- CodeQL #46270804061: terminal SUCCESS.
+- OCI ARM64 #46270804034: terminal SUCCESS.
+- Automated Tests #46270804111: IN PROGRESS; frontend unit tests/build and synthetic Worker/DO checks have progressed; backend test step is running. Do not mark this commit green until Automated Tests reaches terminal SUCCESS.
+- Earlier runs on superseded commits were cancelled by newer branch pushes; do not count them as failures or acceptance evidence.
+
+Stage and release controls:
+- Stage 1 remains 30/40 provisional (75%); no score increase from this source work until exact-head CI and review evidence are complete.
+- Gate 10 remains 0/10 closed; Stage 2 remains unauthorized.
+- Canonical ticket binding is not equivalent to complete WebSocket production acceptance. Owner-side public Cloudflare WSS, real Firebase/entitlement E2E, owner-host Redis TLS/ACL and SQLite backup/restore, browser/WebView lifecycle, and load/retention/quota evidence remain open.
+- `WEBSOCKET_CONSUMER_ACK_ENABLED=false` remains unchanged.
+- ZERO COST. No paid service, Vercel preview deployment, production deployment, or Cloudflare resource creation.
+- User explicitly cancelled the 10-minute interval automation. Do not reactivate or imply background development. Work only within the active user-requested session.
+- Target date remains 24 December 2026; on 29 November, 25 calendar days remain.
+
+Next actions in dependency order:
+1. Wait for Automated Tests #46270804111 to terminal state; inspect exact failing/passing job steps if needed.
+2. If any validation item requires source changes, update only the isolated branch, then re-run all four workflows on the new exact HEAD.
+3. Add API-level tests proving production issuance denies unentitled/mismapped series and that cross-series initial auth/renewal is rejected.
+4. Only after exact-head CI and code review, reconcile Stage 1 evidence and continue remaining owner-side WebSocket acceptance. Gate 10 stays closed until WebSocket is 100% evidenced and owner explicitly authorizes gate validation.
