@@ -48,6 +48,18 @@ At inspected PR HEAD:
 
 This inventory applies only to the Cloudflare account connected during this session. It does not prove that another Cloudflare account or an external DNS provider has no zone or origin.
 
+
+### Free-tier capacity guard (official Cloudflare documentation)
+
+Cloudflare's current published free allowances are hard operational ceilings, not a promise of unlimited zero-cost production capacity:
+
+- Workers Free: 100,000 requests/day and 10 ms CPU time per invocation; see [Workers limits](https://developers.cloudflare.com/workers/platform/limits/).
+- Durable Objects Free: 100,000 requests/day and 13,000 GB-s/day; WebSocket inbound messages use a 20:1 request-billing ratio. If a Free allowance is exceeded, further operations of that type fail until the daily reset; see [Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/).
+- SQLite-backed Durable Objects Free: 5 million rows read/day, 100,000 rows written/day, 5 GB total stored data, and 1 GB maximum storage per object; see [Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/) and [Durable Objects limits](https://developers.cloudflare.com/durable-objects/platform/limits/).
+- Cloudflare recommends the WebSocket Hibernation API for idle persistent sockets. Hibernation keeps clients connected while the object is evicted from memory and avoids duration charges while eligible; see [Use WebSockets](https://developers.cloudflare.com/durable-objects/best-practices/websockets/).
+
+Engineering consequence: before any production activation, estimate daily connections, incoming client messages, SQL reads/writes, storage growth and per-object hot-key load. Configure retention/compaction and graceful backpressure. Keep a zero-spend policy; do not rely on automatic overage billing. Because the proof Worker uses the hibernation API (`this.ctx.acceptWebSocket` plus serialized connection attachments), its architecture aligns with Cloudflare's recommended model, but the proof still does not establish production load or production endpoint acceptance.
+
 ### Cloudflare deployment decision
 
 Keep Cloudflare as the edge platform. Do not deploy the synthetic proof Worker as though it were production. The production topology needs an owner-controlled hostname/zone and a deliberately configured WSS path to the supported application origin, with TLS, origin restrictions, authentication, reconnect semantics, and explicit routing. If the production origin is the FastAPI service, Cloudflare should proxy the WSS route to that origin; the synthetic Durable Object proof remains a separately labelled test harness unless a reviewed architecture decision explicitly promotes it.
