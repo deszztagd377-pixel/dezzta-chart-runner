@@ -1,6 +1,6 @@
 # LIVE CHECKPOINT — 29 NOVEMBER 2026 / Batch 127 (supersedes Batch 126)
 
-- Application PR #13 source/test HEAD at Batch 127 review: `9acb8c7a5ff211336c945b5f6a17fbe293b95cc8`; subsequent Batch 127 documentation-only commits move PR branch HEAD to `ab91f08d3a2c35bf6bafa909ad0a4aaa2c9ac388`; PR OPEN/unmerged.
+- Application PR #13 source/test HEAD at Batch 127 review: `9acb8c7a5ff211336c945b5f6a17fbe293b95cc8`; subsequent Batch 127 documentation-only commits move PR branch HEAD to `ab91f08d3a2c35bf6bafa909ad0a4aaa2c9ac388`; PR OPEN/unmerged. The final documentation HEAD has 4/4 exact-head workflows terminal SUCCESS: Automated Tests #46243660924 (43/43), OCI ARM64 #46243660886, CodeQL #46243660887, Secret Audit #46243660908.
 - Exact-head GitHub Actions: 4/4 terminal SUCCESS: Automated Tests #46242956797 (43/43 steps), OCI ARM64 #46242956829, CodeQL #46242956804, Full Git History Secret Audit #46242956788.
 - Exact-head CI artifacts were downloaded and parsed: synthetic ACK 1,000/4, 741.087 ACK/s, p95 11.072 ms, 1,000/1,000 TLS lease renewals, 4/4 durable receipts/fences; outbox 1,000 persisted/replayed, persist p95 4.274 ms; metrics 899 series, integrity ok, but 16-thread simultaneous case 172 retries / flush p95 600.414 ms / writer-lock p95 580.872 ms; startup-staggered 16-thread case 36 retries / flush p95 280.931 ms.
 - Performance figures are synthetic CI-only, not production SLO/capacity claims. Telemetry SQLite writer contention is a measured tuning task; evaluate bounded writer queue/batching without data-loss or memory-bound regressions.
