@@ -67,7 +67,7 @@ Do not create a source patch merely to make the activity log look busy. The curr
 
 The application acceptance matrix was then updated once more to pin its comparison evidence to the exact inspected PR head `88bf81934072b7d529f0763f599c1b77232acec7` (199 ahead / 0 behind). That documentation-only update created the current PR head `23ada994ee6f4eb59ca979c569c60d4e56e3cae2`.
 
-- Direct compare-commits result for current head `23ada994ee6f4eb59ca9793c569c60d4e56e3cae2` against base SHA `4979bd4a69dfd37b4571a125790150931c4154ee`: **200 ahead / 0 behind**.
+- Direct compare-commits result for current head `23ada994ee6f4eb59ca979c569c60d4e56e3cae2` against base SHA `4979bd4a69dfd37b4571a125790150931c4154ee`: **200 ahead / 0 behind**.
 - PR #13 remains OPEN, unmerged, and GitHub still reports `mergeable=false`. The compare count is not permission to merge.
 - GitHub Actions workflow-run lookup for current head returned no PR-triggered workflow runs.
 - Both Vercel status contexts report SUCCESS, but deployment inspection and build events show the latest `dezzta-chart` and `dezzta-chart-ws-poc` records were CANCELED by their Ignored Build Step because the commit changed only the acceptance-matrix documentation outside the configured build paths. This is an intentional skip, not a source build pass and not a deployed update.
