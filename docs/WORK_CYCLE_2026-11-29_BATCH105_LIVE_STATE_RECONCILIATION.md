@@ -61,3 +61,16 @@ These are repository documentation and state-reconciliation changes only. No app
 Do not create a source patch merely to make the activity log look busy. The current mergeability state and owner-controlled production dependencies need evidence, not cosmetic commits. The next safe implementation batch must first isolate the PR mergeability cause and then take one independently testable Stage 1 gap at a time, with exact-head CI evidence. No Stage 2 work begins before the formal gate.
 
 **Truthful result:** documentation arithmetic and PR comparison records were corrected and read-back verified. Runtime implementation and Stage 1 completion did not advance in this cycle.
+
+
+## Addendum — final verification after acceptance-matrix pinning
+
+The application acceptance matrix was then updated once more to pin its comparison evidence to the exact inspected PR head `88bf81934072b7d529f0763f599c1b77232acec7` (199 ahead / 0 behind). That documentation-only update created the current PR head `23ada994ee6f4eb59ca979c569c60d4e56e3cae2`.
+
+- Direct compare-commits result for current head `23ada994ee6f4eb59ca9793c569c60d4e56e3cae2` against base SHA `4979bd4a69dfd37b4571a125790150931c4154ee`: **200 ahead / 0 behind**.
+- PR #13 remains OPEN, unmerged, and GitHub still reports `mergeable=false`. The compare count is not permission to merge.
+- GitHub Actions workflow-run lookup for current head returned no PR-triggered workflow runs.
+- Both Vercel status contexts report SUCCESS, but deployment inspection and build events show the latest `dezzta-chart` and `dezzta-chart-ws-poc` records were CANCELED by their Ignored Build Step because the commit changed only the acceptance-matrix documentation outside the configured build paths. This is an intentional skip, not a source build pass and not a deployed update.
+- Acceptance-matrix read-back succeeded after the final pinning change.
+
+This addendum supersedes only the PR-head and Vercel observations above. The validated source/test SHA, Stage 1 count, Gate 10 state, six-track statuses, and final-APK boundary remain unchanged.
