@@ -153,3 +153,49 @@ The later acceptance-matrix-only corrections use `[skip ci]` and do not change s
 **Latest PR metadata at read-back:** PR #13 current HEAD `2fda2ce5167f3d662a054c2dca07ce839f03c568`; base `4979bd4a69dfd37b4571a125790150931c4154ee`; compare API **206 ahead / 0 behind**; PR remains OPEN and `mergeable=false`. The raw PR endpoint reports `mergeable_state=dirty` and `rebaseable=false`. The reason for this dirty state has not been proven from the available evidence; do not merge or force-push. No CI run is expected for the latest `[skip ci]` documentation-only correction; the unchanged source/test SHA remains covered by the successful exact-head CI above.
 
 The latest acceptance matrix was read back successfully from the application feature branch. The Batch 106 runner report was read back successfully from runner `main`. Application `main` remains unchanged at `e3841681bc69b73619058deaf939df82ae5116a1`. No Vercel deployment, APK build, paid service, new Cloudflare resource, merge, or recurring automation was initiated in this cycle.
+
+
+---
+
+## Batch 107 — snapshot checkpoint ordering and exact-head verification (29 November 2026)
+
+**Application source/test commit:** `8b9ed0ffc464aafd41c61f09d248d2faefab3452`  
+**PR #13:** OPEN, unmerged; head `8b9ed0ffc464aafd41c61f09d248d2faefab3452`; base `4979bd4a69dfd37b4571a125790150931c4154ee`.  
+**Exact-head CI:** 4/4 terminal SUCCESS; no active workflow remained in the repository-wide run list at read-back.
+
+### Change delivered
+
+The frontend WebSocket client previously wrote the cursor from an initial snapshot before calling the chart's `onSnapshot` consumer. If the consumer threw while applying that snapshot, the reconnect checkpoint could move past data the chart had not accepted. The ordering is now:
+
+1. Parse and validate snapshot.
+2. Build chart candles and sequence guard.
+3. Call `onSnapshot`.
+4. Only after the callback returns, persist the snapshot cursor.
+5. Transition to subscribed state.
+
+A regression test deliberately makes `onSnapshot` throw and asserts that `onCursor` is never called, the error callback is called once, and the connection closes. This complements the prior durable-ACK rule: replay/live ACK cursors still advance only after server durable acknowledgement.
+
+### Exact verification
+
+- Automated Tests [46213416557](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46213416557) — SUCCESS, 41/41 steps; frontend 35 test files passed; backend 1,509 passed, 1 skipped, 6 warnings; Redis TLS fixture, backend container build/smoke and image scan completed.
+- CodeQL [46213416576](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46213416576) — SUCCESS.
+- OCI ARM64 [46213416571](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46213416571) — SUCCESS.
+- Full Git History Secret Audit [46213416600](https://github.com/deszztagd377-pixel/dezzta-chart/actions/runs/46213416600) — SUCCESS.
+
+Read-back verified the changed source and regression test at the exact commit. Source blob: `a9993608be735d393139aff2a19913ed21c0726a`; test blob: `18e745bd8e6db974111f9eadd2187757080e7d82`.
+
+### Five distinct parallel audit streams
+
+1. **Frontend state correctness:** snapshot acceptance and durable reconnect checkpoint ordering — source change and regression test completed.
+2. **Backend ACK/receipt/lease:** reviewed the durable receipt, fencing and Redis lease integration boundary. CI evidence is green; production enablement remains disabled pending owner-host and multi-instance durability proof.
+3. **CI and supply-chain:** exact-head Automated Tests, CodeQL, secret-history audit and ARM64 readiness all terminal SUCCESS.
+4. **Repository integration:** compared PR #13 with its base. Git reports 207 commits ahead / 16 behind and `status=diverged`; GitHub says `mergeable=false`. This proves branch divergence but does not identify a safe conflict resolution. No merge, rebase or force-push attempted.
+5. **Stage/release governance:** rechecked Stage 1 remaining evidence, Android artifact status, Vercel quota discipline and indicator-stage boundary. No indicator development, deployment or APK build was started.
+
+### Acceptance and schedule
+
+Stage 1 remains **30/40 provisional (75%)** and Gate 10 remains **0/10 formally closed**. Remaining evidence criteria: 8 (owner-host secrets), 20 (real Firebase auth/entitlement E2E), 25 (owner-host Redis TLS/ACL/persistence), 30 (fresh-target DB restore), 31 (encrypted off-host backup and key recovery), 34 (persistent volume/restart/disk pressure), 35 (owner-host backend runtime/route), 36 (authenticated HTTPS/WSS with web and Android reconnect), 38 (durable monitoring/retention/alerts/recovery), 39 (zero-cost incident/alert acknowledgement drill). Stage 1 checklist criterion 25 is distinct from separately named project Gate 25.
+
+No Stage 1 score was increased by this Batch 107 source fix or CI. Stage 2 remains unauthorized until Stage 1 is 40/40 and explicitly approved. No Vercel deployment, APK build, paid service, billing change, Cloudflare resource creation, merge, force-push, or recurring 10-minute automation occurred. Target date remains 24 December 2026, 25 days by date difference from this checkpoint; completion of all six stages plus a release APK is still a high-risk schedule target.
+
+**Acceptance rule:** source/test CI success is necessary but not sufficient for production acceptance. Do not enable production ACK or advance the stage gate without the listed external evidence.
