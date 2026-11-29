@@ -1,3 +1,18 @@
+# LIVE HANDOFF — 29 NOVEMBER 2026 / Batch 126
+
+Authoritative detailed report: [Batch 126 live checkpoint and CI reconciliation](docs/WORK_CYCLE_2026-11-29_BATCH126_LIVE_CHECKPOINT_AND_CI_RECONCILIATION.md). Comprehensive project authority: read the new top section of `PROJECT_BRAIN.md` first.
+
+- PR #13 source HEAD: `3671839a461800b752c200c514923cb55c2d8187`; OPEN/unmerged.
+- Exact-head CI: 4/4 SUCCESS — Automated Tests #46242497851 (43/43 steps), OCI ARM64 #46242497822, Secret Audit #46242497773, CodeQL #46242497742.
+- Integration base `phase-2/market-data-foundation` SHA `106082a92b1876125ccdf24065b751c000f1de8a`; comparison diverged 289 ahead / 16 behind; mergeable=false. No merge/rebase/force-push/retarget.
+- Stage 1 30/40 provisional; Gate 10 0/10; owner evidence criteria 8,20,25,30,31,34,35,36,38,39. Stage 2 not authorized.
+- WebSocket source/test coverage and synthetic Cloudflare proof CI are green; owner-host Firebase, Redis/SQLite, public WSS, browser/Android, load/retention/alerts acceptance remains open. Keep production ACK disabled.
+- Cloudflare remains selected; latest recorded connected account inventory has 0 DNS zones and 0 named Tunnels. No production WSS is claimed.
+- Deadline 24 Dec 2026; 25 calendar days remain. Six-stage delivery and final APK are high schedule risk, not guaranteed.
+- ZERO COST. No deployment/resource/billing mutation. 10-minute automation remains CANCELLED; no background autonomous coding claims.
+
+---
+
 # LIVE HANDOFF — 28 NOVEMBER 2026
 
 Latest app status checkpoint: `a6a7fbc6235f463dd39c980c96639a967815c5b5` on `phase-2/market-data-foundation`; validated app source/test baseline `41f42a232a25987513c175ea6d271ae5389b1437`; later active-branch updates are documentation-only. App `main` is unchanged at `e3841681bc69b73619058deaf939df82ae5116a1`.
