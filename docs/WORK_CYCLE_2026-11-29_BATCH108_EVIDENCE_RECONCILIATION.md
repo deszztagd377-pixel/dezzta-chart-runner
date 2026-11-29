@@ -76,3 +76,8 @@ The six-stage deadline plus release APK remains high-risk. No mathematical sched
 - No paid tools/services, billing changes, production deployment, APK build, or new Cloudflare resource were initiated in this batch.
 
 **Acceptance rule:** code CI is necessary but not sufficient for production acceptance. No gate closure without its own evidence. No Stage 2 implementation before Stage 1 40/40 and explicit owner approval.
+
+
+## Addendum — Stage 1 matrix comparison correction
+
+After the initial Batch 108 report was written, a fresh compare was performed for the feature-branch documentation head `32f737ae0ebc1fc1db87599db54d84bb5153a08c` against base `4979bd4a69dfd37b4571a125790150931c4154ee`. The API returned **ahead 213 / behind 0** with status `ahead`, not `diverged`. The earlier divergence/behind counts in the matrix were stale. The matrix was corrected in documentation-only commit `a67d98aafed69701dd5e1e402d28ae23c3540b17`. That commit itself is the latest matrix-edit commit; no CI result is claimed for it. The raw PR mergeability field remains unqueried in Batch 108, so the compare result must not be treated as proof that PR #13 is mergeable.
