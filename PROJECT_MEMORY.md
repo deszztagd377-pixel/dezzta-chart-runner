@@ -4,7 +4,7 @@ Read Batch 127 report and Stage 1 matrix:
 - [Batch 127 CI + performance review](https://github.com/deszztagd377-pixel/dezzta-chart/blob/work/batch95-websocket-ack-protocol/docs/WORK_CYCLE_2026-11-29_BATCH127_EXACT_HEAD_CI_AND_PARALLEL_PERFORMANCE_REVIEW.md)
 - [Stage 1 acceptance matrix](https://github.com/deszztagd377-pixel/dezzta-chart/blob/work/batch95-websocket-ack-protocol/docs/STAGE_1_ACCEPTANCE_MATRIX.md)
 
-Exact app source/test HEAD `9acb8c7a5ff211336c945b5f6a17fbe293b95cc8`: 4/4 CI SUCCESS; Automated Tests 43/43. Batch 127 docs-only PR branch HEAD now `ab91f08d3a2c35bf6bafa909ad0a4aaa2c9ac388`; its CI is being verified separately. Exact-head artifacts parsed: ACK 741.087/sec, p95 11.072 ms, 1,000/1,000 TLS lease renewals, 4/4 receipts; outbox 1,000 replay; metrics 16-thread contention 172 retries and flush p95 600.414 ms (synthetic CI only).
+Exact app source/test HEAD `9acb8c7a5ff211336c945b5f6a17fbe293b95cc8`: 4/4 CI SUCCESS; Automated Tests 43/43. Batch 127 docs-only PR branch HEAD `ab91f08d3a2c35bf6bafa909ad0a4aaa2c9ac388`: exact-head CI 4/4 SUCCESS — Automated Tests #46243660924 (43/43), OCI ARM64 #46243660886, CodeQL #46243660887, Secret Audit #46243660908. Exact-head artifacts parsed: ACK 741.087/sec, p95 11.072 ms, 1,000/1,000 TLS lease renewals, 4/4 receipts; outbox 1,000 replay; metrics 16-thread contention 172 retries and flush p95 600.414 ms (synthetic CI only).
 WebSocket exact-Origin ticket binding is present; canonical series ticket binding remains open. Keep production ACK disabled.
 Cloudflare synthetic proof/Compose CI green; no live zone/Tunnel/public WSS claimed.
 PR #13 open/unmerged, compare diverged 294 ahead / 16 behind at docs HEAD, mergeability false/dirty. No merge/rebase/force-push/retarget.
