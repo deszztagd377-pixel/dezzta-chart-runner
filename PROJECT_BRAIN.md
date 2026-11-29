@@ -480,3 +480,15 @@ Next actions in dependency order:
 - Exact-head CI on `4eb6b24`: Secret History Audit #46271430996 SUCCESS; OCI ARM64 #46271430989 SUCCESS; CodeQL #46271430992 SUCCESS; Automated Tests #46271431008 remains PENDING/QUEUED with no job assigned yet.
 - Prior SHA `ccb2838` had all four workflows terminal SUCCESS, but it predates the additional API tests and authorization-order refinement. Do not substitute its result for current exact-head validation.
 - PR #15 head is `4eb6b24`, base remains `ab91f08`, mergeable=true, open/unmerged. No merge/rebase/force-push/retarget.
+
+
+## 22. Batch 129 — exact-head canonical binding validation reconciled — 29 November 2026
+
+This entry supersedes the older Batch 129 head/CI snapshots in sections 21 and its refinement notes above.
+- App repository PR #15: https://github.com/deszztagd377-pixel/dezzta-chart/pull/15; branch `work/batch129-canonical-series-ticket-binding`.
+- Latest reviewed head: `aa6b06aa08ab3317d6193316c486b13aebc1467d`; PR OPEN/unmerged, mergeable. Base remains PR #13 head `ab91f08d3a2c35bf6bafa909ad0a4aaa2c9ac388`. No main, PR13, merge, rebase, force-push, or retarget action.
+- Exact-head CI 4/4 SUCCESS: Automated Tests #46272771656, CodeQL #46272771639, OCI ARM64 #46272771714, Full Git History Secret Audit #46272771721.
+- Backend suite 1,522 passed, 1 skipped, 6 warnings in 54.68s. The skipped general-suite TLS integration invocation is separately executed in the same workflow's ephemeral Redis TLS+ACL fixture step with CA and wrong-CA validation, followed by AOF restart persistence validation.
+- Canonical OHLCV identity binding is implemented and CI-validated. This is distinct from owner-side production WebSocket acceptance.
+- Remaining owner-side proof: public WSS via owner Cloudflare DNS/Tunnel, real Firebase signed-ticket/entitlement E2E, owner-host Redis TLS/ACL, SQLite backup/restore on target storage, browser/Android WebView lifecycle, and owner-environment load/retention/quota/alert/incident acceptance.
+- Stage 1 30/40 provisional; Gate 10 0/10 closed; Stage 2 unauthorized. ACK remains disabled. No indicator feature work. ZERO COST. User cancelled 10-minute automation; do not reactivate or imply background execution. Target 24 Dec 2026.
